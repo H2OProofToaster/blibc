@@ -2,7 +2,7 @@
   "version": 6,
   "configurePresets": [
     {
-      "name": "inherit",
+      "name": "base",
       "hidden": true,
       "generator": "Unix Makefiles",
       "cacheVariables": {
@@ -11,7 +11,7 @@
     },
     {
       "name": "debug",
-      "inherits": "inherit",
+      "inherits": "base",
       "binaryDir": "${sourceDir}/build/debug",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug"
@@ -19,7 +19,7 @@
     },
     {
       "name": "release",
-      "inherits": "inherit",
+      "inherits": "base",
       "binaryDir": "${sourceDir}/build/release",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release"
