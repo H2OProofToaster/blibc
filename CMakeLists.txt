@@ -1,7 +1,10 @@
 cmake_minimum_required(VERSION 3.28.3)
-project(blibc VERSION 89.1.0 LANGUAGES C ASM)
+project(blibc VERSION 89.1.0 LANGUAGES C)
 
-enable_testing()
+# don't do this when building from workspace root
+if(PROJECT_IS_TOP_LEVEL)
+    enable_testing()
+endif()
 
 add_library(bencth_options INTERFACE)
 target_compile_features(bencth_options INTERFACE c_std_11)
@@ -18,5 +21,5 @@ target_link_options(bencth_options INTERFACE
   -static
 )
 
-add_subdirectory(libc)
+add_subdirectory(libc) # libbencth links c::c
 add_subdirectory(libbencth)
