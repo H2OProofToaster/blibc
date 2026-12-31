@@ -23,3 +23,7 @@ target_link_options(bencth_options INTERFACE
 
 add_subdirectory(libc) # libbencth links c::c
 add_subdirectory(libbencth)
+
+install(TARGETS bencth_c ARCHIVE DESTINATION lib) # libc.a
+install(DIRECTORY include/ DESTINATION include)
+install(FILES $<TARGET_OBJECTS:bencth_start> DESTINATION lib RENAME b_crt.o) # runtime
