@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.28.3)
-project(blibc VERSION 89.1.0 LANGUAGES C)
+project(blibc VERSION 0.1.0 LANGUAGES C)
 
 # don't do this when building from workspace root
 if(PROJECT_IS_TOP_LEVEL)
@@ -25,5 +25,5 @@ add_subdirectory(libc) # libbencth links c::c
 add_subdirectory(libbencth)
 
 install(TARGETS bencth_c ARCHIVE DESTINATION lib) # libc.a
-install(DIRECTORY include/ DESTINATION include)
+install(DIRECTORY libc/include/ DESTINATION include)
 install(FILES $<TARGET_OBJECTS:bencth_start> DESTINATION lib RENAME b_crt.o) # runtime
